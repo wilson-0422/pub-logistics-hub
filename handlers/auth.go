@@ -25,7 +25,6 @@ func LoginPost(c *gin.Context) {
 		return
 	}
 
-	c.SetCookie("user_id", string(rune(user.ID)), 3600, "/", "", false, true)
 	c.SetCookie("user_id", intToStr(int(user.ID)), 3600, "/", "", false, true)
 	c.Redirect(http.StatusFound, "/")
 }
