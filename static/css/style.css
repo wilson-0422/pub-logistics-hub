@@ -1,0 +1,65 @@
+body {
+    background-color: #f8f9fa;
+}
+
+.sidebar {
+    min-height: calc(100vh - 56px);
+}
+
+.sidebar .nav-link {
+    padding: 8px 16px;
+    border-radius: 4px;
+    margin-bottom: 4px;
+    transition: background-color 0.2s;
+}
+
+.sidebar .nav-link:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.sidebar .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.card {
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    border: none;
+    margin-bottom: 16px;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    font-weight: 600;
+}
+
+.table th {
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.display-6 {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.badge {
+    font-weight: 500;
+}
+
+.btn-sm {
+    font-size: 0.85rem;
+}
+
+.navbar-brand {
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+main {
+    min-height: calc(100vh - 56px);
+}
+
+.progress {
+    border-radius: 4px;
+}

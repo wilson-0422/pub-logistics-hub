@@ -1,0 +1,38 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h2 class="mb-4">💰 结算列表 <a href="/settlements/create" class="btn btn-warning btn-sm float-end">新建结算</a></h2>
+
+{{if .error}}
+<div class="alert alert-danger">{{.error}}</div>
+{{end}}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>运单ID</th>
+            <th>金额(元)</th>
+            <th>支付方式</th>
+            <th>状态</th>
+            <th>结算时间</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .settlements}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.WaybillID}}</td>
+            <td>¥{{fmtFloat .Amount 2}}</td>
+            <td>{{.PaymentMethod}}</td>
+            <td><span class="badge bg-{{statusClass .Status}}">{{statusLabel .Status}}</span></td>
+            <td>{{if .SettledAt}}{{.SettledAt.Format "2006-01-02 15:04"}}{{else}}-{{end}}</td>
+            <td><a href="/settlements/{{.ID}}" class="btn btn-sm btn-outline-primary">详情</a></td>
+        </tr>
+        {{else}}
+        <tr><td colspan="7" class="text-center">暂无结算记录</td></tr>
+        {{end}}
+    </tbody>
+</table>
+{{end}}

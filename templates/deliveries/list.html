@@ -1,0 +1,36 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h2 class="mb-4">✅ 签收记录 <a href="/deliveries/confirm" class="btn btn-info btn-sm float-end">签收确认</a></h2>
+
+{{if .error}}
+<div class="alert alert-danger">{{.error}}</div>
+{{end}}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>运单ID</th>
+            <th>签收时间</th>
+            <th>签收人</th>
+            <th>签收状态</th>
+            <th>备注</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .deliveries}}
+        <tr>
+            <td>{{.ID}}</td>
+            <td>{{.WaybillID}}</td>
+            <td>{{if .DeliveredAt}}{{.DeliveredAt.Format "2006-01-02 15:04"}}{{else}}-{{end}}</td>
+            <td>{{.ReceiverName}}</td>
+            <td>{{.Signature}}</td>
+            <td>{{.Notes}}</td>
+        </tr>
+        {{else}}
+        <tr><td colspan="6" class="text-center">暂无签收记录</td></tr>
+        {{end}}
+    </tbody>
+</table>
+{{end}}

@@ -1,0 +1,103 @@
+{{template "layout" .}} {{define "content"}}
+<h2 class="mb-4">📊 仪表盘</h2>
+<div class="row g-4 mb-4">
+  <div class="col-md-3">
+    <div class="card text-white bg-primary">
+      <div class="card-body">
+        <h5 class="card-title">运单总数</h5>
+        <p class="card-text display-6">{{.totalWaybills}}</p>
+        <small
+          >待处理: {{.pendingWaybills}} | 运输中: {{.transitWaybills}} | 已送达:
+          {{.deliveredWaybills}}</small
+        >
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-success">
+      <div class="card-body">
+        <h5 class="card-title">车辆总数</h5>
+        <p class="card-text display-6">{{.totalVehicles}}</p>
+        <small>空闲: {{.idleVehicles}} | 已调度: {{.dispatchedVehicles}}</small>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-info">
+      <div class="card-body">
+        <h5 class="card-title">签收记录</h5>
+        <p class="card-text display-6">{{.totalDeliveries}}</p>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-white bg-warning">
+      <div class="card-body">
+        <h5 class="card-title">结算概况</h5>
+        <p class="card-text display-6">{{.totalSettlements}}</p>
+        <small
+          >已结算: ¥{{fmtFloat .settledAmount 2}} | 待结算: ¥{{fmtFloat
+          .pendingAmount 2}}</small
+        >
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row g-4">
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">运单状态分布</div>
+      <div class="card-body">
+        <div class="mb-3">
+          <div class="d-flex justify-content-between">
+            <span class="badge bg-warning text-dark">待处理</span
+            ><span>{{.pendingWaybills}} 单</span>
+          </div>
+          <div class="progress mt-1" style="height: 20px">
+            <div
+              class="progress-bar bg-warning"
+              style="width: {{if .totalWaybills}}{{fmtFloat (divFloat (toFloat .pendingWaybills) (toFloat .totalWaybills)) 0}}{{end}}%"
+            ></div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between">
+            <span class="badge bg-info text-dark">运输中</span
+            ><span>{{.transitWaybills}} 单</span>
+          </div>
+          <div class="progress mt-1" style="height: 20px">
+            <div
+              class="progress-bar bg-info"
+              style="width: {{if .totalWaybills}}{{fmtFloat (divFloat (toFloat .transitWaybills) (toFloat .totalWaybills)) 0}}{{end}}%"
+            ></div>
+          </div>
+        </div>
+        <div class="mb-3">
+          <div class="d-flex justify-content-between">
+            <span class="badge bg-success">已送达</span
+            ><span>{{.deliveredWaybills}} 单</span>
+          </div>
+          <div class="progress mt-1" style="height: 20px">
+            <div
+              class="progress-bar bg-success"
+              style="width: {{if .totalWaybills}}{{fmtFloat (divFloat (toFloat .deliveredWaybills) (toFloat .totalWaybills)) 0}}{{end}}%"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card">
+      <div class="card-header">快捷操作</div>
+      <div class="card-body">
+        <a href="/waybills/create" class="btn btn-primary m-1">创建运单</a>
+        <a href="/vehicles/dispatch" class="btn btn-success m-1">车辆调度</a>
+        <a href="/deliveries/confirm" class="btn btn-info m-1">签收确认</a>
+        <a href="/settlements/create" class="btn btn-warning m-1">运费结算</a>
+      </div>
+    </div>
+  </div>
+</div>
+{{end}}

@@ -1,0 +1,38 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h2 class="mb-4">🚛 车队列表 <a href="/vehicles/dispatch" class="btn btn-success btn-sm float-end">车辆调度</a></h2>
+
+{{if .error}}
+<div class="alert alert-danger">{{.error}}</div>
+{{end}}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>车牌号</th>
+            <th>类型</th>
+            <th>载重(吨)</th>
+            <th>司机</th>
+            <th>状态</th>
+            <th>当前位置</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .vehicles}}
+        <tr>
+            <td>{{.PlateNumber}}</td>
+            <td>{{.Type}}</td>
+            <td>{{fmtFloat .Capacity 1}}</td>
+            <td>{{.Driver}}</td>
+            <td><span class="badge bg-{{statusClass .Status}}">{{statusLabel .Status}}</span></td>
+            <td>{{.CurrentLocation}}</td>
+            <td><a href="/vehicles/{{.ID}}" class="btn btn-sm btn-outline-primary">详情</a></td>
+        </tr>
+        {{else}}
+        <tr><td colspan="7" class="text-center">暂无车辆</td></tr>
+        {{end}}
+    </tbody>
+</table>
+{{end}}

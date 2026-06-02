@@ -1,0 +1,40 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h2 class="mb-4">📦 运单列表 <a href="/waybills/create" class="btn btn-primary btn-sm float-end">新建运单</a></h2>
+
+{{if .error}}
+<div class="alert alert-danger">{{.error}}</div>
+{{end}}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>运单号</th>
+            <th>寄件人</th>
+            <th>收件人</th>
+            <th>始发地</th>
+            <th>目的地</th>
+            <th>重量(kg)</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .waybills}}
+        <tr>
+            <td>{{.WaybillNo}}</td>
+            <td>{{.Sender}}</td>
+            <td>{{.Receiver}}</td>
+            <td>{{.Origin}}</td>
+            <td>{{.Destination}}</td>
+            <td>{{fmtFloat .Weight 1}}</td>
+            <td><span class="badge bg-{{statusClass .Status}}">{{statusLabel .Status}}</span></td>
+            <td><a href="/waybills/{{.ID}}" class="btn btn-sm btn-outline-primary">详情</a></td>
+        </tr>
+        {{else}}
+        <tr><td colspan="8" class="text-center">暂无运单</td></tr>
+        {{end}}
+    </tbody>
+</table>
+{{end}}

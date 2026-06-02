@@ -1,0 +1,62 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h2 class="mb-4">📦 运单详情</h2>
+
+{{if .error}}
+<div class="alert alert-danger">{{.error}}</div>
+{{end}}
+
+{{if .waybill}}
+<div class="card mb-4">
+    <div class="card-header">
+        <strong>运单号: {{.waybill.WaybillNo}}</strong>
+        <span class="badge bg-{{statusClass .waybill.Status}} float-end">{{statusLabel .waybill.Status}}</span>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6">
+                <table class="table table-borderless">
+                    <tr><td class="fw-bold">寄件人:</td><td>{{.waybill.Sender}}</td></tr>
+                    <tr><td class="fw-bold">收件人:</td><td>{{.waybill.Receiver}}</td></tr>
+                    <tr><td class="fw-bold">始发地:</td><td>{{.waybill.Origin}}</td></tr>
+                    <tr><td class="fw-bold">目的地:</td><td>{{.waybill.Destination}}</td></tr>
+                </table>
+            </div>
+            <div class="col-md-6">
+                <table class="table table-borderless">
+                    <tr><td class="fw-bold">重量:</td><td>{{fmtFloat .waybill.Weight 1}} kg</td></tr>
+                    <tr><td class="fw-bold">创建时间:</td><td>{{.waybill.CreatedAt.Format "2006-01-02 15:04"}}</td></tr>
+                    <tr><td class="fw-bold">更新时间:</td><td>{{.waybill.UpdatedAt.Format "2006-01-02 15:04"}}</td></tr>
+                </table>
+            </div>
+        </div>
+
+        <h5 class="mt-3">状态跟踪</h5>
+        <div class="d-flex justify-content-between mb-3">
+            <div class="text-center"><span class="badge {{if eq .waybill.Status "pending"}}bg-warning{{else}}bg-secondary{{end}}">待处理</span></div>
+            <div class="text-center"><span class="badge {{if eq .waybill.Status "in_transit"}}bg-info{{else}}bg-secondary{{end}}">运输中</span></div>
+            <div class="text-center"><span class="badge {{if eq .waybill.Status "delivered"}}bg-success{{else}}bg-secondary{{end}}">已送达</span></div>
+        </div>
+
+        <form method="POST" action="/waybills/{{.waybill.ID}}/status" class="mt-3">
+            <div class="row g-2 align-items-end">
+                <div class="col-auto">
+                    <label class="form-label">更新状态</label>
+                    <select name="status" class="form-select">
+                        <option value="pending">待处理</option>
+                        <option value="in_transit">运输中</option>
+                        <option value="delivered">已送达</option>
+                        <option value="cancelled">已取消</option>
+                    </select>
+                </div>
+                <div class="col-auto">
+                    <button type="submit" class="btn btn-primary">更新</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+<a href="/waybills" class="btn btn-secondary">返回列表</a>
+{{end}}
+{{end}}

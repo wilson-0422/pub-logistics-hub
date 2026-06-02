@@ -1,0 +1,36 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h2 class="mb-4">🗺️ 路线列表 <a href="/routes/create" class="btn btn-primary btn-sm float-end">新建路线</a></h2>
+
+{{if .error}}
+<div class="alert alert-danger">{{.error}}</div>
+{{end}}
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>始发地</th>
+            <th>目的地</th>
+            <th>距离(km)</th>
+            <th>预计时间</th>
+            <th>途经站点</th>
+            <th>操作</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{range .routes}}
+        <tr>
+            <td>{{.Origin}}</td>
+            <td>{{.Destination}}</td>
+            <td>{{fmtFloat .Distance 0}}</td>
+            <td>{{.EstimatedTime}}</td>
+            <td>{{.Waypoints}}</td>
+            <td><a href="/routes/{{.ID}}" class="btn btn-sm btn-outline-primary">详情</a></td>
+        </tr>
+        {{else}}
+        <tr><td colspan="6" class="text-center">暂无路线</td></tr>
+        {{end}}
+    </tbody>
+</table>
+{{end}}

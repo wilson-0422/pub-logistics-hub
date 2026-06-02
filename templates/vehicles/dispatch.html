@@ -1,0 +1,94 @@
+{{template "layout" .}}
+
+{{define "content"}}
+<h2 class="mb-4">🚛 车辆调度</h2>
+
+{{if .error}}
+<div class="alert alert-danger">{{.error}}</div>
+{{end}}
+
+<div class="row">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header">调度空闲车辆到待处理运单</div>
+            <div class="card-body">
+                <form method="POST" action="/vehicles/dispatch">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <label class="form-label">选择车辆 *</label>
+                            <select name="vehicle_id" class="form-select" required>
+                                <option value="">-- 选择空闲车辆 --</option>
+                                {{range .vehicles}}
+                                <option value="{{.ID}}">{{.PlateNumber}} - {{.Driver}} ({{.Type}}, {{fmtFloat .Capacity 1}}吨)</option>
+                                {{else}}
+                                <option value="" disabled>暂无空闲车辆</option>
+                                {{end}}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">选择运单 *</label>
+                            <select name="waybill_id" class="form-select" required>
+                                <option value="">-- 选择待处理运单 --</option>
+                                {{range .pendingWaybills}}
+                                <option value="{{.ID}}">{{.WaybillNo}} ({{.Origin}} → {{.Dest}})</option>
+                                {{else}}
+                                <option value="" disabled>暂无待处理运单</option>
+                                {{end}}
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">当前位置</label>
+                            <input type="text" name="current_location" class="form-control" placeholder="车辆当前位置">
+                        </div>
+                    </div>
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-success">确认调度</button>
+                        <a href="/vehicles" class="btn btn-secondary">取消</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">空闲车辆</div>
+            <div class="card-body">
+                {{if .vehicles}}
+                <ul class="list-group">
+                    {{range .vehicles}}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{.PlateNumber}} - {{.Driver}}
+                        <span class="badge bg-success">{{.Type}}</span>
+                    </li>
+                    {{end}}
+                </ul>
+                {{else}}
+                <p class="text-muted">暂无空闲车辆</p>
+                {{end}}
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card">
+            <div class="card-header">待处理运单</div>
+            <div class="card-body">
+                {{if .pendingWaybills}}
+                <ul class="list-group">
+                    {{range .pendingWaybills}}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{.WaybillNo}}
+                        <span class="badge bg-warning text-dark">{{.Origin}} → {{.Dest}}</span>
+                    </li>
+                    {{end}}
+                </ul>
+                {{else}}
+                <p class="text-muted">暂无待处理运单</p>
+                {{end}}
+            </div>
+        </div>
+    </div>
+</div>
+{{end}}

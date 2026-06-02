@@ -1,0 +1,60 @@
+{{template "layout" .}} {{define "content"}}
+<h2 class="mb-4">✅ 签收确认</h2>
+
+{{if .error}}
+<div class="alert alert-danger">{{.error}}</div>
+{{end}}
+
+<div class="card">
+  <div class="card-header">确认运单签收</div>
+  <div class="card-body">
+    <form method="POST" action="/deliveries/confirm">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label">选择运输中运单 *</label>
+          <select name="waybill_id" class="form-select" required>
+            <option value="">-- 选择运单 --</option>
+            {{range .waybills}}
+            <option value="{{.ID}}">
+              {{.WaybillNo}} ({{.Origin}} → {{.Dest}})
+            </option>
+            {{else}}
+            <option value="" disabled>暂无运输中运单</option>
+            {{end}}
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">收件人姓名 *</label>
+          <input
+            type="text"
+            name="receiver_name"
+            class="form-control"
+            required
+          />
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">签收状态</label>
+          <select name="signature" class="form-select">
+            <option value="已签收">已签收</option>
+            <option value="代签">代签</option>
+            <option value="拒收">拒收</option>
+          </select>
+        </div>
+        <div class="col-md-6">
+          <label class="form-label">备注</label>
+          <input
+            type="text"
+            name="notes"
+            class="form-control"
+            placeholder="签收备注"
+          />
+        </div>
+      </div>
+      <div class="mt-3">
+        <button type="submit" class="btn btn-info">确认签收</button>
+        <a href="/deliveries" class="btn btn-secondary">取消</a>
+      </div>
+    </form>
+  </div>
+</div>
+{{end}}

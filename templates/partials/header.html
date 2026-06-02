@@ -1,0 +1,15 @@
+{{define "partials/header"}}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="/">🚚 物流调度中心</a>
+    <div class="d-flex align-items-center text-white">
+      {{if .username}}
+      <span class="me-3">欢迎, {{.username}}</span>
+      <a href="/logout" class="btn btn-outline-light btn-sm">退出</a>
+      {{else}}
+      <a href="/login" class="btn btn-outline-light btn-sm">登录</a>
+      {{end}}
+    </div>
+  </div>
+</nav>
+{{end}}
